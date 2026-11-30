@@ -1,0 +1,91 @@
+{
+  "slug": "containerd-vs-kubernetes-for-regulated-teams",
+  "status": "reviewed",
+  "locale": "en",
+  "title": "containerd vs Kubernetes for regulated teams: a technical decision guide",
+  "meta_description": "Compare containerd and Kubernetes for regulated teams across architecture, operations, workflow fit, and practical adoption trade-offs using official documentation.",
+  "eyebrow": "Containers decision brief",
+  "intro": "This comparison examines containerd and Kubernetes for regulated teams. The decision lens is auditable access, controlled changes, and documented operations. It uses the maintained catalog and each project's official documentation to separate architectural differences from implementation details that should be verified before adoption.",
+  "verdict": "Start with containerd when its documented model and strongest fit align with governance requirements and evidence collection. Prefer Kubernetes when its operating model better matches that requirement. Validate the shortlist with a workload-specific proof of concept before committing production data or delivery pipelines.",
+  "updated_at": "2026-11-30",
+  "reviewed_by": "StackSignal structured catalog",
+  "criteria": [
+    {
+      "key": "model",
+      "label": "Technical model",
+      "description": "The product's primary architectural role."
+    },
+    {
+      "key": "operations",
+      "label": "Operating model",
+      "description": "The operational boundary described by the project."
+    },
+    {
+      "key": "fit",
+      "label": "Strongest fit",
+      "description": "The use case emphasized in the maintained catalog."
+    },
+    {
+      "key": "audience",
+      "label": "Audience lens",
+      "description": "Decision priority for regulated teams."
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "containerd",
+      "url": "https://containerd.io/docs/",
+      "summary": "An industry-standard container runtime focused on image transfer, storage, execution, supervision, and integration with higher-level systems.",
+      "specs": {
+        "model": "Low-level container runtime daemon",
+        "operations": "Integrate and maintain runtime services through higher-level tooling",
+        "fit": "Platforms that need a focused runtime beneath orchestration layers",
+        "audience": "Evaluate against: auditable access, controlled changes, and documented operations"
+      }
+    },
+    {
+      "name": "Kubernetes",
+      "url": "https://kubernetes.io/docs/",
+      "summary": "A container orchestration platform for declarative workloads, scheduling, service discovery, configuration, rollout management, and cluster operations.",
+      "specs": {
+        "model": "Distributed container orchestration control plane",
+        "operations": "Operate clusters, nodes, networking, storage, policies, and upgrades",
+        "fit": "Multi-service deployments that require orchestration and reconciliation",
+        "audience": "Evaluate against: auditable access, controlled changes, and documented operations"
+      }
+    }
+  ],
+  "faq": [
+    {
+      "question": "Which is easier to evaluate first for regulated teams?",
+      "answer": "Begin with the option whose operating model already matches auditable access, controlled changes, and documented operations. Use a small proof of concept with the same deployment constraints, team access, and failure modes expected in production."
+    },
+    {
+      "question": "Can containerd and Kubernetes be tested with the same benchmark?",
+      "answer": "Only partly. Measure shared outcomes such as setup time, reliability, maintenance effort, and task completion, then add product-specific checks because the two options can expose different architectural boundaries."
+    },
+    {
+      "question": "What should be verified before making the final choice?",
+      "answer": "Confirm current support policies, security controls, deployment requirements, integration limits, and upgrade procedures in the official documentation. Recheck any time-sensitive limits immediately before adoption."
+    }
+  ],
+  "sources": [
+    {
+      "label": "containerd official documentation",
+      "publisher": "containerd",
+      "url": "https://containerd.io/docs/"
+    },
+    {
+      "label": "Kubernetes official documentation",
+      "publisher": "Kubernetes",
+      "url": "https://kubernetes.io/docs/"
+    }
+  ],
+  "resources": [
+    {
+      "title": "Docker Deep Dive",
+      "asin": "B01LXWQUFF",
+      "note": "Background reading on container images, runtimes, networking, and day-to-day container operations."
+    }
+  ]
+}
